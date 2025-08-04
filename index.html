@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS inherit vs initial vs unset - Visual Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+            padding: 20px;
+            color: #333;
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .demo-box {
+            width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            background: white;
+        }
+
+        .parent {
+            background-color: #3498db;
+            color: white;
+            padding: 20px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .child {
+            padding: 20px;
+            margin: 10px;
+            border: 2px dashed #7f8c8d;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+
+        .value-label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .explanation {
+            background: #ecf0f1;
+            padding: 15px;
+            font-size: 0.9em;
+            border-top: 1px solid #bdc3c7;
+        }
+
+        .inherit {
+            background: inherit;
+            color: inherit;
+        }
+
+        .initial {
+            background: initial;
+            color: initial;
+        }
+
+        .unset {
+            background: unset;
+            color: unset;
+        }
+
+        code {
+            background: #2c3e50;
+            color: #f1c40f;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>CSS Values: <code>inherit</code> vs <code>initial</code> vs <code>unset</code></h1>
+
+    <div class="container">
+        <!-- Inherit Box -->
+        <div class="demo-box">
+            <div class="parent">
+                Parent Element
+                <div class="child inherit">
+                    <span class="value-label"><code>inherit</code></span>
+                    Takes all styles from parent
+                </div>
+            </div>
+            <div class="explanation">
+                <strong>inherit:</strong> The child copies the parent's background color (<span
+                    style="color:#3498db">#3498db</span>)
+                and text color (<span style="color:white">white</span>).
+            </div>
+        </div>
+
+        <!-- Initial Box -->
+        <div class="demo-box">
+            <div class="parent">
+                Parent Element
+                <div class="child initial">
+                    <span class="value-label"><code>initial</code></span>
+                    Uses browser defaults
+                </div>
+            </div>
+            <div class="explanation">
+                <strong>initial:</strong> The child resets to default values (white background, black text)
+                regardless of parent styles.
+            </div>
+        </div>
+
+        <!-- Unset Box -->
+        <div class="demo-box">
+            <div class="parent">
+                Parent Element
+                <div class="child unset">
+                    <span class="value-label"><code>unset</code></span>
+                    Smart inheritance
+                </div>
+            </div>
+            <div class="explanation">
+                <strong>unset:</strong> For background (non-inherited), it acts like <code>initial</code>.
+                For color (inherited), it acts like <code>inherit</code>.
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
